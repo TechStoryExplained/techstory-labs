@@ -45,4 +45,3 @@ Tags block for step 8 (inside the resource block, after `location`):
 
 ## Notes
 - `-/+` in a plan means a resource will be destroyed and created again (replacement). This lab does not trigger it; changing `name` or `location` would.
-- Expected results above come from HashiCorp's documentation. Tech Story has not run this exact file yet (2026-12-05); this note will be updated with the date and Terraform version after the lab run.

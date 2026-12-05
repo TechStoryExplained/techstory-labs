@@ -12,6 +12,3 @@ Each lab lives in its own folder and reproduces exactly what the video shows.
 - Read every plan before you approve it, and clean up when you are done. Each lab's README ends with a cleanup step.
 - Never commit state files, saved plans or secrets. The `.gitignore` in this repository covers the usual Terraform file names.
 - Do not bypass policies or weaken safeguards to make a lab work.
-
-## License
-To be decided by the owner before publishing (proposal: MIT).

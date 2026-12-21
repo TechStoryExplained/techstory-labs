@@ -1,0 +1,12 @@
+{
+  "lesson": "0.0",
+  "title": "Lab template",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 15
+}

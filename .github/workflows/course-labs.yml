@@ -1,0 +1,63 @@
+name: Course labs
+
+on:
+  pull_request:
+    paths:
+      - "terraform/course/**"
+      - ".github/workflows/course-labs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "terraform/course/**"
+      - ".github/workflows/course-labs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-labs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Every lab has its parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 terraform/course/_tools/check_labs.py
+
+  labs:
+    name: Labs with ${{ matrix.tool }}
+    needs: structure
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [terraform, tofu]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - if: matrix.tool == 'terraform'
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+
+      - if: matrix.tool == 'tofu'
+        uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_wrapper: false
+
+      - run: ${{ matrix.tool }} version
+
+      - name: Formatting
+        run: ${{ matrix.tool }} fmt -check -recursive -diff terraform/course
+
+      - name: Validate, and run the labs that need no Azure
+        run: python3 terraform/course/_tools/run_labs.py --tool ${{ matrix.tool }}

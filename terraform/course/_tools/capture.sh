@@ -5,7 +5,7 @@
 set -uo pipefail
 COURSE="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mkdir -p "${1:-capture}" && cd "${1:-capture}" && pwd)"
-export TF_IN_AUTOMATION=1 TF_INPUT=1
+export TF_INPUT=1  # no TF_IN_AUTOMATION: capture exactly what a learner sees
 
 copy() { local d; d="$(mktemp -d)"; cp -r "$COURSE/$1/$2/." "$d/"; echo "$d"; }
 # rec <file> <command...>: print the prompt and the command, then its output and exit code

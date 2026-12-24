@@ -22,7 +22,7 @@ Cost: free. Time: about 25 minutes.
 Why it matters: the lock file goes into Git with your code. Anyone who runs `terraform init` on this code later gets the same version, even when newer ones exist.
 
 ## Check your work
-Run `terraform init` again. It reuses the version in the lock file: "Reusing previous version of hashicorp/random from the dependency lock file".
+Run `terraform init` again. It reuses the version in the lock file: "Reusing version 3.7.2 of hashicorp/random from the dependency lock file" (your version may differ).
 
 ## Your turn
 Open `exercise.md`.

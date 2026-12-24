@@ -28,6 +28,10 @@ jobs:
         with:
           tofu_wrapper: false
       - run: bash terraform/course/_tools/capture.sh "$RUNNER_TEMP/capture"
+      - name: Print the capture (also kept as an artifact)
+        run: |
+          cd "$RUNNER_TEMP/capture"
+          find . -type f | sort | while read -r f; do echo "=====FILE $f"; cat "$f"; echo "=====END"; done
       - uses: actions/upload-artifact@v4
         with:
           name: course-capture

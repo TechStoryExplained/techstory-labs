@@ -1,0 +1,12 @@
+{
+  "lesson": "1.2",
+  "title": "Change what you want with count, and predict the plan",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 20
+}

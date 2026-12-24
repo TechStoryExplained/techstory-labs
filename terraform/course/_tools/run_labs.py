@@ -2,9 +2,10 @@
 """Validate every course lab with one tool (terraform or tofu).
 
 For each lab:
-  - start/ and solution/: init (no backend) and validate.
+  - start/ and solution/: fmt -check, init (no backend) and validate.
     A lab can set "start_validates": false in lab.json when start/ is
-    deliberately broken (break-and-fix labs); then start/ is only formatted.
+    deliberately broken or badly formatted (break-and-fix labs); then
+    start/ is skipped entirely.
   - Labs with "azure": false: the solution is applied, planned again
     (must show no changes) and destroyed, in a temporary copy.
   - Labs with "azure": true are only validated here. They are run by hand
@@ -37,6 +38,7 @@ def validate(tool: str, src: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / src.name
         shutil.copytree(src, work, ignore=shutil.ignore_patterns(".terraform"))
+        run(tool, ["fmt", "-check", "-recursive", "-diff"], work)
         run(tool, ["init", "-backend=false", "-input=false", "-no-color"], work)
         run(tool, ["validate", "-no-color"], work)
 

@@ -56,8 +56,5 @@ jobs:
 
       - run: ${{ matrix.tool }} version
 
-      - name: Formatting
-        run: ${{ matrix.tool }} fmt -check -recursive -diff terraform/course
-
       - name: Validate, and run the labs that need no Azure
         run: python3 terraform/course/_tools/run_labs.py --tool ${{ matrix.tool }}

@@ -1,0 +1,35 @@
+name: Course capture
+
+# Runs the scenarios shown in the course videos and saves the exact terminal output as an artifact,
+# so the videos show real output. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['course/**']
+    paths:
+      - 'terraform/course/**'
+      - '.github/workflows/course-capture.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_wrapper: false
+      - run: bash terraform/course/_tools/capture.sh "$RUNNER_TEMP/capture"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-capture
+          path: ${{ runner.temp }}/capture
+          retention-days: 30

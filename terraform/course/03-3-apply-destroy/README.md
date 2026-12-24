@@ -14,7 +14,7 @@ Cost: free. Time: about 25 minutes.
 ## Steps
 | # | Do this | What to expect |
 | --- | --- | --- |
-| 1 | `pwd` (PowerShell: `Get-Location`) | You are in this lab's `start` folder. Always check this before apply or destroy |
+| 1 | `cd start`, then `pwd` (PowerShell: `Get-Location`) | You are in this lab's `start` folder. Always check this before apply or destroy |
 | 2 | `terraform init`, then `terraform apply` | The plan, then "Do you want to perform these actions?" and "Only 'yes' will be accepted to approve." |
 | 3 | Type `no` | "Apply cancelled." Nothing was changed |
 | 4 | `terraform apply`, type `yes` | Progress lines for each resource, then "Apply complete! Resources: 3 added, 0 changed, 0 destroyed." and the output |

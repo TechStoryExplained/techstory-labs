@@ -21,10 +21,10 @@ Chapters 1 to 4 run on your own machine with no cloud account. From chapter 5 yo
 ## Chapters
 | # | Chapter | Labs |
 | --- | --- | --- |
-| 0 | Start here | Coming soon |
-| 1 | Infrastructure as code | Coming soon |
-| 2 | Terraform fundamentals | Coming soon |
-| 3 | Core workflow | Coming soon |
+| 0 | Start here | [00-3-setup](00-3-setup) |
+| 1 | Infrastructure as code | [01-1-what-is-iac](01-1-what-is-iac), [01-2-declarative](01-2-declarative) |
+| 2 | Terraform fundamentals | [02-1-providers](02-1-providers), [02-2-multiple-providers](02-2-multiple-providers), [02-3-state](02-3-state) |
+| 3 | Core workflow | [03-1-init-validate-fmt](03-1-init-validate-fmt), [03-2-reading-a-plan](03-2-reading-a-plan), [03-3-apply-destroy](03-3-apply-destroy) |
 | 4 | Writing configuration | Coming soon |
 | 5 | Secrets and sensitive data | Coming soon |
 | 6 | Modules | Coming soon |
@@ -35,9 +35,11 @@ Chapters 1 to 4 run on your own machine with no cloud account. From chapter 5 yo
 | 11 | The GitHub pipeline | Coming soon |
 | 12 | Running Terraform as a team: the free platforms | Coming soon |
 | 13 | Capstone | Coming soon |
+| 14 | Advanced: testing and refactoring | Coming soon |
+| 15 | Bonus: build your own provider | Coming soon |
 
 ## Terraform or OpenTofu?
-Every lab is tested with both. Where a command differs, the lab says so. Replace `terraform` with `tofu` if you use OpenTofu.
+Every lab is tested with both. Where a command differs, the lab says so. Replace `terraform` with `tofu` if you use OpenTofu. The output then says OpenTofu where the lab shows Terraform, and provider addresses start with `registry.opentofu.org` instead of `registry.terraform.io`.
 
 ## Safety rules for every lab
 - Use a personal or explicitly approved non-production subscription. Never run a lab against production.

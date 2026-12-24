@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.7"
     }
+    null = {
+      source  = "hashicorp/null"
+      version = "~> 3.2"
+    }
     local = {
       source  = "hashicorp/local"
       version = "~> 2.5"
@@ -26,3 +30,5 @@ resource "local_file" "hello" {
 output "name" {
   value = random_pet.name.id
 }
+
+resource "null_resource" "marker" {}

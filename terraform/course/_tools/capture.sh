@@ -48,6 +48,32 @@ rec 02-1/init-plain.txt terraform init -no-color
 rec 02-1/init-upgrade.txt terraform init -upgrade -no-color
 cp .terraform.lock.hcl "$OUT/02-1/lock-after.hcl"
 
+# 2.1 hook: a resource type removed in azurerm 5.0 (validate needs no Azure sign-in)
+d=$(mktemp -d); cd "$d"
+cat > main.tf <<'HCL'
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+}
+
+resource "azurerm_app_service" "old" {
+  name                = "app-lab-dev"
+  location            = "swedencentral"
+  resource_group_name = "rg-lab-dev"
+  app_service_plan_id = "example"
+}
+HCL
+terraform init -no-color >/dev/null
+rec 02-1/removed-resource-type.txt terraform validate -no-color
+
 # 2.2
 d=$(copy 02-2-multiple-providers solution); cd "$d"
 rec 02-2/init.txt terraform init -no-color

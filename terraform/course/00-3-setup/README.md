@@ -24,6 +24,7 @@ winget install --exact --id Microsoft.VisualStudioCode
 If `winget` is not found, install "App Installer" from the Microsoft Store. The Hashicorp.Terraform and Git.Git packages are community-maintained winget packages; you can also download Terraform from https://developer.hashicorp.com/terraform/install and Git from https://git-scm.com.
 
 **macOS (Homebrew, https://brew.sh):**
+If you are installing Homebrew for the first time, run the "Next steps" commands its installer prints (they add `brew` to your shell, especially on Apple silicon) before the commands below.
 ```bash
 brew update
 brew tap hashicorp/tap
@@ -34,7 +35,11 @@ brew install git
 brew install --cask visual-studio-code
 ```
 
-**Ubuntu and Debian:** copy the Terraform repository lines from HashiCorp's own page, https://developer.hashicorp.com/terraform/install (Linux, Ubuntu/Debian). They need `wget` and `gpg`, which minimal images may not have (`sudo apt install wget gpg`). Then:
+**Ubuntu and Debian:** copy the Terraform repository lines from HashiCorp's own page, https://developer.hashicorp.com/terraform/install (Linux, Ubuntu/Debian). First make sure the tools these steps use are installed (minimal images may not have them):
+```bash
+sudo apt update && sudo apt install -y curl wget gpg ca-certificates
+```
+Then:
 ```bash
 sudo apt update && sudo apt install terraform
 

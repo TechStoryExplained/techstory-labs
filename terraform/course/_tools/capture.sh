@@ -94,6 +94,34 @@ rec 02-3/state-show.txt terraform state show -no-color random_pet.name
 yes_rec 02-3/destroy.txt terraform destroy -no-color
 ls -la > "$OUT/02-3/files-after-destroy.txt"
 
+# 2.3 scene 4: a generated password is stored in state in plain text, even when marked sensitive.
+# The password exists only on this throwaway runner and is destroyed right after; it is used for nothing.
+d="$(mktemp -d)"; cd "$d"
+cat > main.tf <<'TF'
+terraform {
+  required_providers {
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7"
+    }
+  }
+}
+
+resource "random_password" "db" {
+  length = 16
+}
+
+output "db_password" {
+  value     = random_password.db.result
+  sensitive = true
+}
+TF
+terraform init -no-color >/dev/null
+yes_rec 02-3/secret-apply.txt terraform apply -no-color
+rec 02-3/secret-output.txt terraform output
+rec 02-3/secret-state.txt jq '.resources[] | select(.type=="random_password") | .instances[0].attributes | {result, length, special}' terraform.tfstate
+terraform destroy -auto-approve -no-color >/dev/null
+
 # 3.1
 d=$(copy 03-1-init-validate-fmt start); cd "$d"
 rec 03-1/init.txt terraform init -no-color

@@ -16,7 +16,7 @@ The code in `start/` has two deliberate problems.
 
 | # | Do this | What to expect |
 | --- | --- | --- |
-| 1 | `cd start`, `terraform init` | Initialized. init does not check your code's arguments |
+| 1 | `cd start`, read `main.tf` and guess what validate will complain about. Then `terraform init` | Initialized. init does not check your code's arguments |
 | 2 | `terraform validate` | `Error: Unsupported argument`, with the file and line, and "Did you mean "length"?" |
 | 3 | Fix the spelling in `main.tf`, then `terraform validate` | "Success! The configuration is valid." |
 | 4 | `terraform fmt -check` | Prints `main.tf` and exits with an error code: the file needs formatting |

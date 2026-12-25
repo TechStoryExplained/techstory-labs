@@ -18,7 +18,7 @@ Cost: free. Time: about 25 minutes.
 | 2 | `terraform init` | "Terraform has been successfully initialized!" |
 | 3 | `terraform apply`, read the plan, type `yes` | "Apply complete! Resources: 3 added". A folder `env/` with three files |
 | 4 | Delete `env/firewall.txt` by hand | The "environment" is now missing its firewall rule, like the copy in the video |
-| 5 | `terraform plan` | Terraform notices: `local_file.firewall will be created`, "Plan: 1 to add" |
+| 5 | Write down what you think the plan will say, then run `terraform plan` | Terraform notices: `local_file.firewall will be created`, "Plan: 1 to add" |
 | 6 | `terraform apply`, type `yes` | The file is back, with the same content |
 
 Why step 5 works: Terraform keeps a record (its state) of the files it created. During the plan it checks them, sees one is gone, and plans to create it again.

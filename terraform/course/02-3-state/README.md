@@ -19,7 +19,7 @@ Cost: free. Time: about 25 minutes.
 | 3 | Find `random_pet` in `resources` | Its `type`, `name`, `provider`, and under `instances`, `attributes` with the `id`: the same name as in the file |
 | 4 | Move the state aside: `mv terraform.tfstate saved.tfstate` (PowerShell: `Move-Item terraform.tfstate saved.tfstate`) | The resources still exist (the file is still there) |
 | 5 | `terraform plan` | "Plan: 2 to add": with no state, Terraform has no record of anything, so every block looks new |
-| 6 | **Do not apply now.** Put the state back: `mv saved.tfstate terraform.tfstate` | |
+| 6 | **Do not apply now.** Predict what the plan will say once the state is back. Then put it back: `mv saved.tfstate terraform.tfstate` | |
 
 If you had applied in step 6, Terraform would make a new random name and overwrite `out/hello.txt`. On Azure, resources with fixed names would fail with "already exists".
 

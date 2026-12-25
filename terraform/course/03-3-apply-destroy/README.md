@@ -20,7 +20,7 @@ Cost: free. Time: about 25 minutes.
 | 4 | `terraform apply`, type `yes` | Progress lines for each resource, then "Apply complete! Resources: 3 added, 0 changed, 0 destroyed." and the output |
 | 5 | Change `input` to `"v2"`, `terraform apply`, type `yes` | "Resources: 0 added, 1 changed, 0 destroyed." |
 | 6 | `terraform destroy` | Every section has `-`, then "Do you really want to destroy all resources?" |
-| 7 | Type `yes` | "Destroy complete! Resources: 3 destroyed." |
+| 7 | Before you type `yes`, say how many resources the summary should show. Then type `yes` | "Destroy complete! Resources: 3 destroyed." |
 
 For Azure labs later in the course, also check the subscription before step 2: `az account show --output table`. Terraform uses that subscription unless the provider block or `ARM_SUBSCRIPTION_ID` names another.
 

@@ -3,6 +3,8 @@
 Labs for the Tech Story course "Terraform Zero to Production on Azure (with OpenTofu)" (youtube.com/@TechStoryExplained).
 The course follows the HashiCorp Terraform Associate (004) objectives and goes further: secrets kept out of state, state on Azure Storage, OpenTofu, a GitHub Actions pipeline without stored passwords, the free team platforms, and a capstone.
 
+**Start here:** [SETUP.md](SETUP.md) installs everything the course uses, on Windows, macOS or Linux.
+
 Each hands-on lesson has one folder here. The video shows the idea; the lab is where you practise it.
 
 ## How a lab works

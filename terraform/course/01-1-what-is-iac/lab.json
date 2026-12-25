@@ -1,0 +1,12 @@
+{
+  "lesson": "1.1",
+  "title": "Build an environment from code, break it by hand, and let Terraform fix it",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 25
+}

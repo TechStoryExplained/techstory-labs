@@ -15,6 +15,17 @@ What you install:
 
 The labs need Terraform 1.11 or later and OpenTofu 1.11 or later. Newer is fine.
 
+**When you need each tool:**
+
+| Tool | Needed from |
+| --- | --- |
+| Terraform, Git, an editor | Now (chapter 0) |
+| OpenTofu | Each lab is tested with it, and the course switches to it in chapter 10 |
+| Azure CLI | Chapter 5, the first Azure lab |
+| VS Code and the HashiCorp extension | Optional. Any editor works; VS Code is what you see in the videos |
+
+Installing everything now in one go is easiest, but nothing breaks if you add OpenTofu and the Azure CLI later.
+
 Jump to: [Windows](#windows) · [macOS](#macos) · [Linux](#linux-ubuntu-and-debian) · then [Check](#check-that-everything-works), [VS Code](#vs-code), [Lab files](#get-the-lab-files), [Azure](#azure-from-chapter-5)
 
 ---
@@ -58,8 +69,10 @@ You'll use Homebrew.
    ```bash
    sudo apt update && sudo apt install -y curl wget gpg ca-certificates
    ```
-2. **Terraform:** add HashiCorp's package repository once. Copy the two lines from HashiCorp's install page, https://developer.hashicorp.com/terraform/install (Linux, Package manager, Ubuntu/Debian). The first downloads HashiCorp's signing key, so apt can check that packages really come from HashiCorp. The second adds the repository. Then:
+2. **Terraform:** add HashiCorp's package repository once. The first line downloads HashiCorp's signing key, so apt can check that packages really come from HashiCorp. The second adds the repository. These match HashiCorp's install page (https://developer.hashicorp.com/terraform/install, Linux, Package manager, Ubuntu/Debian) as of December 2026; if they ever stop working, copy them from there.
    ```bash
+   wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
    sudo apt update && sudo apt install terraform
    ```
    From now on Terraform updates with the rest of your system.
@@ -118,7 +131,7 @@ Open the `techstory-labs` folder in VS Code. Each lesson with a lab has its own 
 ---
 
 ## Azure (from chapter 5)
-Chapters 1 to 4 don't need Azure. Do this part now only if you already have a personal subscription. If you're new to Azure, wait until chapter 5 to create the free account: its credit only lasts 30 days.
+Chapters 1 to 4 don't need Azure. Do this part now only if you already have a personal subscription. If you're new to Azure, wait until chapter 5 to create the free account: its credit has to be used within 30 days of signing up. The Azure part of the course takes longer than 30 days for most people, so plan on paying for the later labs yourself. Each lab states roughly what it costs, and most cost a few cents to a couple of dollars if you clean up straight after.
 
 **Which subscription:** a personal one, or one given to you for learning. Never a work subscription that runs real systems: the labs create and delete resources.
 
@@ -127,13 +140,22 @@ Chapters 1 to 4 don't need Azure. Do this part now only if you already have a pe
 az login
 az account show --output table
 ```
-`az login` opens a sign-in window (on macOS and Linux, your browser). If you have more than one subscription, it asks which one to use. `az account show` shows the active one; Terraform uses that one too, unless you tell it otherwise later. To switch:
+`az login` opens a sign-in window (on macOS and Linux, your browser). If you have more than one subscription, it asks which one to use. `az account show` shows the active one; Terraform uses that one too, unless you tell it otherwise later. To switch, use the subscription ID rather than the name, so there's no doubt which one you mean:
 ```bash
-az account set --subscription "<name>"
+az account set --subscription "<subscription-id>"
 ```
 
-**Budget alert:** Azure portal > Cost Management > Budgets > Add. Pick a small monthly amount (for example 10), add alerts at 50 % and 100 %, sent to your email. On a brand-new subscription, Budgets can take up to 48 hours to become available; try again the next day.
-A budget alert only sends an email. It doesn't stop or delete anything. What keeps your costs down is the cleanup step at the end of every lab.
+**Before the first Azure lab, check for `ARM_` variables.** Terraform's Azure provider also reads settings from environment variables that start with `ARM_` (for example `ARM_SUBSCRIPTION_ID`), and those win over the Azure CLI. If you've used Terraform on this machine before, list their names (not their values, so nothing secret ends up on screen):
+```bash
+env | grep '^ARM_' | cut -d= -f1          # Bash / zsh
+```
+```powershell
+Get-ChildItem Env:ARM_* | Select-Object Name   # PowerShell
+```
+No output means none are set. If you find one you didn't expect, remove it for this terminal (`unset ARM_SUBSCRIPTION_ID`, or `Remove-Item Env:ARM_SUBSCRIPTION_ID`).
+
+**Budget alert:** Azure portal > Cost Management > Budgets > Add. Pick a small monthly amount (for example 10), add alerts at 50 % and 100 %, sent to your email. On a brand-new subscription, Budgets can take up to 48 hours to become available; try again the next day. Creating a budget needs Owner or Contributor on the subscription, which you have on your own subscription.
+A budget alert only sends an email, and it isn't instant: Azure's cost data usually lags 8 to 24 hours, and budgets are checked once a day. It doesn't stop or delete anything. What keeps your costs down is the cleanup step at the end of every lab.
 
 ---
 

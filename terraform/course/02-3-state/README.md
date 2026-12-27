@@ -17,7 +17,7 @@ Cost: free. Time: about 25 minutes.
 | 1 | `cd start`, `terraform init`, `terraform apply`, type `yes` | "Resources: 2 added": a random name and a file `out/hello.txt` that contains it |
 | 2 | Open `terraform.tfstate` | JSON with `"version": 4`, a `serial`, and a `resources` list |
 | 3 | Find `random_pet` in `resources` | Its `type`, `name`, `provider`, and under `instances`, `attributes` with the `id`: the same name as in the file |
-| 4 | Move the state aside: `mv terraform.tfstate saved.tfstate` (PowerShell: `Move-Item terraform.tfstate saved.tfstate`) | The resources still exist (the file is still there) |
+| 4 | Move the state aside (only ever in this throwaway local lab: never move, rename or delete real state to experiment): `mv terraform.tfstate saved.tfstate` (PowerShell: `Move-Item terraform.tfstate saved.tfstate`) | The resources still exist (the file is still there) |
 | 5 | `terraform plan` | "Plan: 2 to add": with no state, Terraform has no record of anything, so every block looks new |
 | 6 | **Do not apply now.** Predict what the plan will say once the state is back. Then put it back: `mv saved.tfstate terraform.tfstate` | |
 

@@ -18,7 +18,7 @@ Cost: free. Time: about 30 minutes.
 | 2 | `terraform plan` | Three sections that start with `+`, "will be created", and "Plan: 3 to add, 0 to change, 0 to destroy." `content` shows "(known after apply)" because it uses a name that doesn't exist yet |
 | 3 | `terraform apply`, type `yes` | "Resources: 3 added" |
 
-Now make three changes, one at a time. **Before each plan, write down what you think it will say.** Then run `terraform plan` and compare. Apply after each one.
+Now make three changes, one at a time. **Before each plan, write down what you think it will say.** Then run `terraform plan` and compare. Apply the changes in steps 4 and 5. In step 6, only look at the destroy plan.
 
 | # | Change | What to expect |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 """Validate every course lab with one tool (terraform or tofu).
 
 For each lab:
-  - start/ and solution/: fmt -check, init (no backend) and validate.
+  - start/ and solution/ (and challenge-solution/ if present): fmt -check, init (no backend) and validate.
     A lab can set "start_validates": false in lab.json when start/ is
     deliberately broken or badly formatted (break-and-fix labs); then
     start/ is skipped entirely.
@@ -80,6 +80,11 @@ def main() -> int:
                 full_cycle(opts.tool, lab / "solution")
             else:
                 print("  needs Azure: validate only")
+            if (lab / "challenge-solution").is_dir():
+                print("  challenge-solution/: validate, apply, plan (expect no changes), destroy")
+                validate(opts.tool, lab / "challenge-solution")
+                if not meta.get("azure", True):
+                    full_cycle(opts.tool, lab / "challenge-solution")
             print("  ok")
         except RuntimeError as e:
             print(f"  FAIL: {e}")

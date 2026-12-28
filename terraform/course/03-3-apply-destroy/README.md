@@ -30,7 +30,7 @@ For Azure labs later in the course, also check the subscription before step 2: `
 (A normal `terraform plan` would propose to create everything again: the code still describes it.)
 
 ## Your turn
-Open `exercise.md`.
+Open `exercise.md`. Then try the chapter 3 challenge in `challenge.md`: your own configuration from an empty folder, with hints if you get stuck. It's the start of the project you'll grow in chapter 4.
 
 ## Cleanup
 Done in step 7. If you stopped early, run `terraform destroy` and type `yes`.

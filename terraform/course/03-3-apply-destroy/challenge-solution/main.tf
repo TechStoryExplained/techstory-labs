@@ -14,7 +14,7 @@ terraform {
 }
 
 resource "random_pet" "project" {
-  prefix = "ahmed"
+  prefix = "myproject"
   length = 2
 }
 

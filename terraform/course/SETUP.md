@@ -15,6 +15,22 @@ What you install:
 
 The labs need Terraform 1.11 or later and OpenTofu 1.11 or later. Newer is fine.
 
+**Official pages for everything this guide installs** (download links, and the steps for any system not covered here):
+
+| What | Where |
+| --- | --- |
+| Terraform | https://developer.hashicorp.com/terraform/install |
+| OpenTofu | https://opentofu.org/docs/intro/install/ |
+| Azure CLI | https://learn.microsoft.com/cli/azure/install-azure-cli |
+| Git | https://git-scm.com/downloads |
+| VS Code | https://code.visualstudio.com/download |
+| HashiCorp Terraform extension for VS Code | https://marketplace.visualstudio.com/items?itemName=HashiCorp.terraform |
+| winget (Windows package manager) | https://learn.microsoft.com/windows/package-manager/winget/ |
+| Homebrew (macOS) | https://brew.sh |
+| Azure free account (from chapter 5) | https://azure.microsoft.com/free |
+| Azure budgets | https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets |
+| The labs repository | https://github.com/TechStoryExplained/techstory-labs |
+
 **When you need each tool:**
 
 | Tool | Needed from |

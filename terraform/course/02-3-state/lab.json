@@ -1,0 +1,12 @@
+{
+  "lesson": "2.3",
+  "title": "Find a resource in the state file, and see what happens without it",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 25
+}

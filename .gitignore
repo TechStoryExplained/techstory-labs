@@ -14,7 +14,7 @@
 crash.log
 crash.*.log
 
-# Saved plans. This lab does not use -out. If you save a plan, put it in plans/.
+# Saved plans (for example tfplan from plan -out). They contain values in plain text: never commit them.
 # Plan files can have any name, so these patterns only catch the usual ones.
 plans/
 *.tfplan

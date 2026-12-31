@@ -1,0 +1,12 @@
+{
+  "lesson": "3.2",
+  "title": "Predict a plan, then read it line by line",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 30
+}

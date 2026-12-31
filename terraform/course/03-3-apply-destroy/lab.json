@@ -1,0 +1,12 @@
+{
+  "lesson": "3.3",
+  "title": "Apply, change, destroy, and prove it is all gone",
+  "azure": false,
+  "start_validates": true,
+  "min_versions": {
+    "terraform": "1.11.0",
+    "opentofu": "1.11.0"
+  },
+  "cost": "free",
+  "minutes": 25
+}
